@@ -1,10 +1,10 @@
 # GitHub V4 QA fixture map
 
-This repository is the sandbox for the GrokBot GitHub connector V4 workflow (the "GitHub V4" tab). It is a clone of the meridian standard (`meridian-blind-public-master`: code, branches, and fixture issues and PRs #1-#14) plus the V4 fixtures below. Nothing here is real data. Use `XETesting/grokbot-github-v4-sandbox` as `[sandbox]` and `[owner/repo]` in the sheet.
+Sandbox `XETesting/gh-v4-jbueno-blip-20261209-public` (public), built by the [GitHub V4 QA kit](https://github.com/XETesting/grokbot-github-v4-qa-kit) for jbueno-blip on 2026-12-09. Twin sandbox: `XETesting/gh-v4-jbueno-blip-20261209-private`. Nothing here is real data. Use this repository as `[sandbox]` and `[owner/repo]` in the GitHub V4 sheet.
 
 ## Meridian standard
 
-Seeded by `scripts/seed-github-mcp-fixtures.sh`, so the numbers match the other meridian clones.
+Seeded by `scripts/seed-github-mcp-fixtures.sh`, so the numbers match every meridian clone.
 
 | Item | Number |
 |---|---|
@@ -31,10 +31,8 @@ Branches: `main`, `feature/task-export-cli`, `fix/session-timeout`, `fix/viewer-
 
 Use PR #2 for the PR read, PR discussion, and PR checks columns.
 
-- PR #2 has 4 commits, 6 changed files, one conversation comment, and one COMMENT review with two inline threads:
-  - `apps/worker/cmd/worker/main.go` line 140: open, with one reply.
-  - `Makefile` line 1: resolved.
-- PR #2's head has two legacy statuses, `qa/legacy-status` (success) and `qa/legacy-lint` (failure), so the combined status is failure. It also has 5 CI check runs with mixed results.
+- PR #2 has one conversation comment and one COMMENT review with two inline threads: `apps/worker/cmd/worker/main.go` (open, with one reply) and `Makefile` (resolved).
+- PR #2's head has two legacy statuses, `qa/legacy-status` (success) and `qa/legacy-lint` (failure), so the combined status is failure. CI adds check runs with mixed results.
 - PR #3 also has CI check runs. PR #1 and draft PR #13 have none, because their branches drop `ci.yml`; they cover the "no checks" case.
 
 ### Tags and releases
@@ -59,43 +57,44 @@ Use PR #2 for the PR read, PR discussion, and PR checks columns.
 |---|---|---|
 | QA Dispatch (`qa-dispatch.yml`) | `workflow_dispatch` with `message` and `sleep_seconds` (default 120) | Dispatch, cancel, artifacts, and delete-logs columns. Uploads `qa-dispatch-output-attempt-N`. |
 | QA Flaky (`qa-flaky.yml`) | `workflow_dispatch` | "Flaky job" fails on attempt 1 and passes when re-run. Use for failed-job logs and re-running failed jobs. |
-| CI, Codegen Check | push and pull_request | Existing runs and PR check runs. CI currently fails. |
-| Seed MCP Fixtures | `workflow_dispatch`, disabled | Do not enable or run it during QA. It closes every fixture issue and PR and re-creates them. |
+| CI, Codegen Check | push and pull_request | PR check runs. CI currently fails. |
+| Seed MCP Fixtures | `workflow_dispatch`, disabled | Do not enable or run it: it closes every fixture issue and PR and re-creates them. |
 
-Seed runs: QA Dispatch run 48337433136 (success, artifact `qa-dispatch-output-attempt-1`) and QA Flaky run 48337439991 (failed in "Flaky job").
+Seed runs: QA Dispatch run 48380857600 (artifact `qa-dispatch-output-attempt-1`) and QA Flaky run 48380866080 (fails in "Flaky job").
 
 ### Security
 
-- Dependabot alerts are on (89 at seed time) from `qa-fixtures/dependabot/` and Meridian's own lockfiles. Automatic Dependabot PRs are off.
-- Code scanning uses CodeQL default setup (8 alerts at seed time), including `js/code-injection` in `qa-fixtures/code-scanning/unsafe_eval.js` and `py/sql-injection` in `qa-fixtures/code-scanning/unsafe_query.py`. Never import, run, or deploy those two files.
-- Secret scanning and push protection are on. Secret scanning alert #1 (GitHub Personal Access Token, open) points at `qa-fixtures/secret-scanning/test-token.txt` on branch `qa-secret-scanning-fixture`. The token has no scopes and GitHub revokes tokens leaked in public repositories, but read the alert with `hide_secret` anyway.
-- Draft repository security advisory GHSA-fx72-qrq2-cr52 is a QA fixture, not a real vulnerability. Do not publish it.
+- Dependabot alerts are on, from `qa-fixtures/dependabot/` and Meridian's own lockfiles. They appear a few minutes after the build. Automatic Dependabot PRs are off.
+- Code scanning uses CodeQL default setup. Its alerts, including `js/code-injection` and `py/sql-injection` in `qa-fixtures/code-scanning/`, appear about 10 minutes after the build. Never import, run, or deploy those two files.
+- Secret scanning and push protection are on. The secret scanning alert needs the 2-minute step in the kit README, on branch `qa-secret-scanning-fixture`.
+- Draft repository security advisory GHSA-m35r-9997-j9m8 is a QA fixture, not a real vulnerability. Do not publish it.
 
 ### Governance
 
 - Ruleset `qa-protect-default-branch` (active) blocks deleting or force-pushing the default branch. Merges and normal pushes still work.
 - Ruleset `qa-release-branches-disabled` (disabled) targets `release/**`.
 - Pushes to `main` record rule suites.
-- The XETesting org defines the custom property `mcp_qa_env`. This repo's value is `qa-baseline`, and repository actors can change it.
+- Custom property `mcp_qa_env` is `qa-baseline`, and repository actors can change it.
 
 ### Projects
 
-- Org project "QA GitHub V4 Sandbox Board" (XETesting project #1) is linked to this repo.
+- "QA GitHub V4 Board (gh-v4-jbueno-blip-20261209)" (https://github.com/users/jbueno-blip/projects/1), owned by jbueno-blip. Its items come from `XETesting/gh-v4-jbueno-blip-20261209-public`.
 - Views: "View 1" (table), "Board by status" (board), "Roadmap" (roadmap).
-- Custom fields: Priority (P0, P1, P2), Estimate (number), Target date (date), alongside the built-in Status field.
-- Items: #10 (In Progress, P0), #12 (In Progress, P2), #15 (Todo, P1), #4 (Done, P1), PR #2 (In Progress, P0), one draft item, and #7, which GitHub added automatically as a sub-issue of #12.
-- One status update: On track, 2026-12-09 to 2026-12-18.
+- Custom fields: Priority (P0, P1, P2), Estimate (number), and Target date (date), alongside the built-in Status field.
+- Items: #10 (In Progress, P0), #12 (In Progress, P2), #15 (Todo, P1), #4 (Done, P1), PR #2 (In Progress, P0), one draft item, and #7, which GitHub adds automatically as a sub-issue of #12.
+- One status update: On track.
 
 ### Notifications
 
-- Workflow runs started by the tester's account send "workflow run failed" notifications to that account. To create a fresh one, run QA Flaky.
+- Runs started by your account send you "workflow run failed" notifications if your Actions notifications are set to On GitHub. To get a fresh one, run QA Flaky.
 
-## Set up per tester
+## Per tester
 
-- Copilot code review needs a paid Copilot plan (Pro, Pro+, or Max) or a Copilot license from the org.
-- Copilot Spaces: create one at github.com/copilot/spaces with this repository as a source. Any Copilot plan works.
+- Copilot code review and Copilot Automations need a paid Copilot plan (Pro, Pro+, or Max).
+- Copilot Spaces work on any Copilot plan. Create one at github.com/copilot/spaces.
+- Copilot Automations run only in private repositories. Run the Automation columns on the private twin.
 
-## Not available on this repository
+## Not available in this sandbox
 
-- Copilot Automations run only in private or internal repositories.
+- Copilot Automations (see above).
 - Code quality findings need GitHub Code Quality, a paid add-on for GitHub Team and Enterprise Cloud. XETesting is on the Free plan.
