@@ -78,11 +78,26 @@ Seed runs: QA Dispatch run 48337433136 (success, artifact `qa-dispatch-output-at
 - Pushes to `main` record rule suites.
 - The XETesting org defines the custom property `mcp_qa_env`. This repo has no value set yet.
 
-## Not seeded
+### Projects
 
-- Projects: creating one needs the `project` token scope. The Project write column creates the QA project during a run.
-- Copilot code review, Copilot Spaces, and Copilot Automations depend on the Copilot plan and repo settings. Turn on Automations in repo settings first if the plan has them.
-- Notifications: GitHub does not notify you about your own actions. The Copilot review and automation columns can create some.
-- Secret scanning alerts: there is no safe test secret to commit, and push protection would block one.
-- Code quality findings: turn on GitHub Code Quality in repo settings if it is available.
-- `mcp_qa_env` value: only org-level actors can set it. An org owner can set it in repo settings.
+- Org project "QA GitHub V4 Sandbox Board" (XETesting project #1) is linked to this repo.
+- Views: "View 1" (table), "Board by status" (board), "Roadmap" (roadmap).
+- Custom fields: Priority (P0, P1, P2), Estimate (number), Target date (date), alongside the built-in Status field.
+- Items: #10 (In Progress, P0), #12 (In Progress, P2), #15 (Todo, P1), #4 (Done, P1), PR #2 (In Progress, P0), one draft item, and #7, which GitHub added automatically as a sub-issue of #12.
+- One status update: On track, 2026-12-09 to 2026-12-18.
+
+### Notifications
+
+- Workflow runs started by the tester's account send "workflow run failed" notifications to that account. To create a fresh one, run QA Flaky.
+
+## Needs a manual step
+
+- `mcp_qa_env` value: an org owner sets it under XETesting Settings > Repository > Custom properties > Set values. Turning on "Allow repository actors to set this property" lets the Custom property write column change it.
+- Secret scanning alert: commit a classic personal access token with no scopes through the web editor on a QA branch and choose "I'll fix it later" when push protection blocks it. GitHub revokes the token automatically because this repository is public.
+- Copilot Space: create one at github.com/copilot/spaces with this repository as a source.
+- Copilot code review: needs a paid Copilot plan (Pro, Pro+, or Max) or a Copilot license from the org.
+
+## Not available on this repository
+
+- Copilot Automations run only in private or internal repositories.
+- Code quality findings need GitHub Code Quality, a paid add-on for GitHub Team and Enterprise Cloud. XETesting is on the Free plan.
