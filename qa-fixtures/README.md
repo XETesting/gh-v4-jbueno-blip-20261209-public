@@ -68,7 +68,7 @@ Seed runs: QA Dispatch run 48337433136 (success, artifact `qa-dispatch-output-at
 
 - Dependabot alerts are on (89 at seed time) from `qa-fixtures/dependabot/` and Meridian's own lockfiles. Automatic Dependabot PRs are off.
 - Code scanning uses CodeQL default setup (8 alerts at seed time), including `js/code-injection` in `qa-fixtures/code-scanning/unsafe_eval.js` and `py/sql-injection` in `qa-fixtures/code-scanning/unsafe_query.py`. Never import, run, or deploy those two files.
-- Secret scanning and push protection are on. No secret scanning alerts are seeded.
+- Secret scanning and push protection are on. Secret scanning alert #1 (GitHub Personal Access Token, open) points at `qa-fixtures/secret-scanning/test-token.txt` on branch `qa-secret-scanning-fixture`. The token has no scopes and GitHub revokes tokens leaked in public repositories, but read the alert with `hide_secret` anyway.
 - Draft repository security advisory GHSA-fx72-qrq2-cr52 is a QA fixture, not a real vulnerability. Do not publish it.
 
 ### Governance
@@ -76,7 +76,7 @@ Seed runs: QA Dispatch run 48337433136 (success, artifact `qa-dispatch-output-at
 - Ruleset `qa-protect-default-branch` (active) blocks deleting or force-pushing the default branch. Merges and normal pushes still work.
 - Ruleset `qa-release-branches-disabled` (disabled) targets `release/**`.
 - Pushes to `main` record rule suites.
-- The XETesting org defines the custom property `mcp_qa_env`. This repo has no value set yet.
+- The XETesting org defines the custom property `mcp_qa_env`. This repo's value is `qa-baseline`, and repository actors can change it.
 
 ### Projects
 
@@ -90,12 +90,10 @@ Seed runs: QA Dispatch run 48337433136 (success, artifact `qa-dispatch-output-at
 
 - Workflow runs started by the tester's account send "workflow run failed" notifications to that account. To create a fresh one, run QA Flaky.
 
-## Needs a manual step
+## Set up per tester
 
-- `mcp_qa_env` value: an org owner sets it under XETesting Settings > Repository > Custom properties > Set values. Turning on "Allow repository actors to set this property" lets the Custom property write column change it.
-- Secret scanning alert: commit a classic personal access token with no scopes through the web editor on a QA branch and choose "I'll fix it later" when push protection blocks it. GitHub revokes the token automatically because this repository is public.
-- Copilot Space: create one at github.com/copilot/spaces with this repository as a source.
-- Copilot code review: needs a paid Copilot plan (Pro, Pro+, or Max) or a Copilot license from the org.
+- Copilot code review needs a paid Copilot plan (Pro, Pro+, or Max) or a Copilot license from the org.
+- Copilot Spaces: create one at github.com/copilot/spaces with this repository as a source. Any Copilot plan works.
 
 ## Not available on this repository
 
