@@ -1,0 +1,10 @@
+{
+  "name": "meridian-qa-dependabot-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "description": "QA fixture: pinned to versions with published advisories so Dependabot raises alerts. Not installed by CI or by the app.",
+  "dependencies": {
+    "lodash": "4.17.20",
+    "minimist": "1.2.5"
+  }
+}

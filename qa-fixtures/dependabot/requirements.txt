@@ -1,0 +1,6 @@
+# QA fixture: pinned to versions with published advisories so Dependabot raises alerts.
+# Not installed by CI or by the app.
+requests==2.19.1
+urllib3==1.24.1
+PyYAML==5.3.1
+Jinja2==2.10.1

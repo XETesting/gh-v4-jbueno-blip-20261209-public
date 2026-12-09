@@ -1,0 +1,59 @@
+name: QA Dispatch
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: Text the job prints and saves in the artifact
+        required: false
+        default: QA GitHub dispatch
+        type: string
+      sleep_seconds:
+        description: Seconds to wait before finishing, so a run can be cancelled
+        required: false
+        default: 120
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    name: Echo, wait, and upload an artifact
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Echo inputs
+        env:
+          QA_MESSAGE: ${{ inputs.message }}
+        run: |
+          echo "message: $QA_MESSAGE"
+          echo "ref: $GITHUB_REF_NAME"
+          echo "run: $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+
+      - name: Wait
+        env:
+          QA_SLEEP: ${{ inputs.sleep_seconds }}
+        run: |
+          case "$QA_SLEEP" in ''|*[!0-9]*) QA_SLEEP=120 ;; esac
+          echo "Waiting $QA_SLEEP seconds"
+          sleep "$QA_SLEEP"
+
+      - name: Write artifact file
+        env:
+          QA_MESSAGE: ${{ inputs.message }}
+        run: |
+          mkdir -p out
+          {
+            echo "message: $QA_MESSAGE"
+            echo "ref: $GITHUB_REF_NAME"
+            echo "sha: $GITHUB_SHA"
+            echo "run: $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          } > out/qa-dispatch.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-dispatch-output-attempt-${{ github.run_attempt }}
+          path: out/qa-dispatch.txt
+          retention-days: 90

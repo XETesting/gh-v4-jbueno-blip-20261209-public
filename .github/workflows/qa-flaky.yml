@@ -1,0 +1,32 @@
+name: QA Flaky
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stable:
+    name: Stable job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Always passes
+        run: echo "This job always passes."
+
+  flaky:
+    name: Flaky job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print log lines
+        run: |
+          for i in $(seq 1 60); do echo "flaky log line $i"; done
+
+      - name: Fail on the first attempt only
+        run: |
+          echo "Run attempt: $GITHUB_RUN_ATTEMPT"
+          if [ "$GITHUB_RUN_ATTEMPT" -lt 2 ]; then
+            echo "::error::QA fixture: this job fails on the first attempt so rerun_failed_jobs has something to re-run."
+            exit 1
+          fi
+          echo "Passed on attempt $GITHUB_RUN_ATTEMPT."
